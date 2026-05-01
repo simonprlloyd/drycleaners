@@ -271,11 +271,33 @@ html,body{min-height:100%;background:#0a0a0a;font-family:'DM Sans',sans-serif;}
 <div class="toast" id="toast"></div>
 
 <script>
-var orders=[];
-var clients=[];
-var totalStamps=0;
-var totalTexts=0;
-var nextOrderId=1001;
+var orders=[
+  {id:1047,name:'Maria Garcia',phone:'(972) 555-0101',items:'Dress shirts (3)',qty:3,status:'ready',date:'Today',notes:'Light starch please',notified:true},
+  {id:1046,name:'Robert Thompson',phone:'(214) 555-0202',items:'Suit jacket + pants',qty:2,status:'progress',date:'Tomorrow',notes:'',notified:false},
+  {id:1045,name:'Sandra Mitchell',phone:'(469) 555-0303',items:'Evening gown',qty:1,status:'progress',date:'Tomorrow',notes:'Delicate fabric handle with care',notified:false},
+  {id:1044,name:'James Wilson',phone:'(972) 555-0404',items:'Mixed items (5)',qty:5,status:'pending',date:'May 2',notes:'',notified:false},
+  {id:1043,name:'Priya Patel',phone:'(214) 555-0505',items:'Dress shirts (2)',qty:2,status:'ready',date:'Today',notes:'',notified:true},
+  {id:1042,name:'Carlos Rivera',phone:'(469) 555-0606',items:'Coat + scarf',qty:2,status:'picked',date:'Apr 29',notes:'',notified:true},
+  {id:1041,name:'Linda Chen',phone:'(972) 555-0707',items:'Bedding set',qty:1,status:'ready',date:'Today',notes:'Queen size comforter',notified:true},
+  {id:1040,name:'Mike Johnson',phone:'(214) 555-0808',items:'Suit jacket',qty:1,status:'progress',date:'Tomorrow',notes:'Important meeting Friday',notified:false},
+];
+var clients=[
+  {name:'Maria Garcia',phone:'(972) 555-0101',stamps:8,visits:8},
+  {name:'Robert Thompson',phone:'(214) 555-0202',stamps:4,visits:4},
+  {name:'Sandra Mitchell',phone:'(469) 555-0303',stamps:2,visits:2},
+  {name:'James Wilson',phone:'(972) 555-0404',stamps:9,visits:9},
+  {name:'Priya Patel',phone:'(214) 555-0505',stamps:5,visits:5},
+  {name:'Carlos Rivera',phone:'(469) 555-0606',stamps:10,visits:11},
+  {name:'Linda Chen',phone:'(972) 555-0707',stamps:3,visits:3},
+  {name:'Mike Johnson',phone:'(214) 555-0808',stamps:6,visits:6},
+  {name:'David Kim',phone:'(972) 555-0909',stamps:1,visits:1},
+  {name:'Patricia Moore',phone:'(214) 555-1010',stamps:7,visits:7},
+  {name:'Frank Davis',phone:'(469) 555-1111',stamps:4,visits:4},
+  {name:'Angela White',phone:'(972) 555-1212',stamps:2,visits:2},
+];
+var totalStamps=61;
+var totalTexts=47;
+var nextOrderId=1048;
 
 function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){el.classList.remove('show');},2200);}
 function openModal(id){document.getElementById(id).classList.add('show');}
